@@ -9,3 +9,4 @@
 - [ ] Add the requested SolveSphere AI assistant through Lovable AI after discovery/details work.
 - [ ] Persist problem/solution submissions, ideas, comments, and user votes/bookmarks in Lovable Cloud, replacing localStorage-only writes for shared content.
 - [ ] Add protected admin moderation pages for approvals, category management, and inappropriate-content reports, gated by a database role and an owner-approved administrator email.
+- [ ] Keep public browsing open, require sign-in for all user actions, and enforce investor/admin page access and permission checks in database-backed handlers.
