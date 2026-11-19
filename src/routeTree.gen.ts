@@ -16,12 +16,16 @@ import { Route as CheckIdeaRouteImport } from './routes/check-idea'
 import { Route as CommunityRouteImport } from './routes/community'
 import { Route as InvestorsRouteImport } from './routes/investors'
 import { Route as OpportunitiesRouteImport } from './routes/opportunities'
+import { Route as AuthenticatedAccountRouteImport } from './routes/_authenticated/account'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedSubmitProblemRouteImport } from './routes/_authenticated/submit-problem'
 import { Route as AuthenticatedSubmitSolutionRouteImport } from './routes/_authenticated/submit-solution'
 import { Route as ProblemsIndexRouteImport } from './routes/problems.index'
 import { Route as ProblemsProblemIdRouteImport } from './routes/problems.$problemId'
+import { Route as AuthenticatedAssistantIndexRouteImport } from './routes/_authenticated/assistant.index'
+import { Route as AuthenticatedAssistantThreadIdRouteImport } from './routes/_authenticated/assistant.$threadId'
+import { Route as ApiAssistantThreadIdRouteImport } from './routes/api/assistant.$threadId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -57,6 +61,11 @@ const OpportunitiesRoute = OpportunitiesRouteImport.update({
   path: '/opportunities',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAccountRoute = AuthenticatedAccountRouteImport.update({
+  id: '/account',
+  path: '/account',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   id: '/admin',
   path: '/admin',
@@ -89,6 +98,23 @@ const ProblemsProblemIdRoute = ProblemsProblemIdRouteImport.update({
   path: '/problems/$problemId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAssistantIndexRoute =
+  AuthenticatedAssistantIndexRouteImport.update({
+    id: '/assistant/',
+    path: '/assistant/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAssistantThreadIdRoute =
+  AuthenticatedAssistantThreadIdRouteImport.update({
+    id: '/assistant/$threadId',
+    path: '/assistant/$threadId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const ApiAssistantThreadIdRoute = ApiAssistantThreadIdRouteImport.update({
+  id: '/api/assistant/$threadId',
+  path: '/api/assistant/$threadId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -97,12 +123,16 @@ export interface FileRoutesByFullPath {
   '/community': typeof CommunityRoute
   '/investors': typeof InvestorsRoute
   '/opportunities': typeof OpportunitiesRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/submit-problem': typeof AuthenticatedSubmitProblemRoute
   '/submit-solution': typeof AuthenticatedSubmitSolutionRoute
   '/problems/$problemId': typeof ProblemsProblemIdRoute
   '/problems/': typeof ProblemsIndexRoute
+  '/assistant/$threadId': typeof AuthenticatedAssistantThreadIdRoute
+  '/api/assistant/$threadId': typeof ApiAssistantThreadIdRoute
+  '/assistant/': typeof AuthenticatedAssistantIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -111,12 +141,16 @@ export interface FileRoutesByTo {
   '/community': typeof CommunityRoute
   '/investors': typeof InvestorsRoute
   '/opportunities': typeof OpportunitiesRoute
+  '/account': typeof AuthenticatedAccountRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/submit-problem': typeof AuthenticatedSubmitProblemRoute
   '/submit-solution': typeof AuthenticatedSubmitSolutionRoute
   '/problems/$problemId': typeof ProblemsProblemIdRoute
   '/problems': typeof ProblemsIndexRoute
+  '/assistant/$threadId': typeof AuthenticatedAssistantThreadIdRoute
+  '/api/assistant/$threadId': typeof ApiAssistantThreadIdRoute
+  '/assistant': typeof AuthenticatedAssistantIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -127,12 +161,16 @@ export interface FileRoutesById {
   '/community': typeof CommunityRoute
   '/investors': typeof InvestorsRoute
   '/opportunities': typeof OpportunitiesRoute
+  '/_authenticated/account': typeof AuthenticatedAccountRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/submit-problem': typeof AuthenticatedSubmitProblemRoute
   '/_authenticated/submit-solution': typeof AuthenticatedSubmitSolutionRoute
   '/problems/$problemId': typeof ProblemsProblemIdRoute
   '/problems/': typeof ProblemsIndexRoute
+  '/_authenticated/assistant/$threadId': typeof AuthenticatedAssistantThreadIdRoute
+  '/api/assistant/$threadId': typeof ApiAssistantThreadIdRoute
+  '/_authenticated/assistant/': typeof AuthenticatedAssistantIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -143,12 +181,16 @@ export interface FileRouteTypes {
     | '/community'
     | '/investors'
     | '/opportunities'
+    | '/account'
     | '/admin'
     | '/dashboard'
     | '/submit-problem'
     | '/submit-solution'
     | '/problems/$problemId'
     | '/problems/'
+    | '/assistant/$threadId'
+    | '/api/assistant/$threadId'
+    | '/assistant/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -157,12 +199,16 @@ export interface FileRouteTypes {
     | '/community'
     | '/investors'
     | '/opportunities'
+    | '/account'
     | '/admin'
     | '/dashboard'
     | '/submit-problem'
     | '/submit-solution'
     | '/problems/$problemId'
     | '/problems'
+    | '/assistant/$threadId'
+    | '/api/assistant/$threadId'
+    | '/assistant'
   id:
     | '__root__'
     | '/'
@@ -172,12 +218,16 @@ export interface FileRouteTypes {
     | '/community'
     | '/investors'
     | '/opportunities'
+    | '/_authenticated/account'
     | '/_authenticated/admin'
     | '/_authenticated/dashboard'
     | '/_authenticated/submit-problem'
     | '/_authenticated/submit-solution'
     | '/problems/$problemId'
     | '/problems/'
+    | '/_authenticated/assistant/$threadId'
+    | '/api/assistant/$threadId'
+    | '/_authenticated/assistant/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -190,6 +240,7 @@ export interface RootRouteChildren {
   OpportunitiesRoute: typeof OpportunitiesRoute
   ProblemsProblemIdRoute: typeof ProblemsProblemIdRoute
   ProblemsIndexRoute: typeof ProblemsIndexRoute
+  ApiAssistantThreadIdRoute: typeof ApiAssistantThreadIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -243,6 +294,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/account': {
+      id: '/_authenticated/account'
+      path: '/account'
+      fullPath: '/account'
+      preLoaderRoute: typeof AuthenticatedAccountRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin': {
       id: '/_authenticated/admin'
       path: '/admin'
@@ -285,21 +343,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProblemsProblemIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/assistant/': {
+      id: '/_authenticated/assistant/'
+      path: '/assistant'
+      fullPath: '/assistant/'
+      preLoaderRoute: typeof AuthenticatedAssistantIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/assistant/$threadId': {
+      id: '/_authenticated/assistant/$threadId'
+      path: '/assistant/$threadId'
+      fullPath: '/assistant/$threadId'
+      preLoaderRoute: typeof AuthenticatedAssistantThreadIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/assistant/$threadId': {
+      id: '/api/assistant/$threadId'
+      path: '/api/assistant/$threadId'
+      fullPath: '/api/assistant/$threadId'
+      preLoaderRoute: typeof ApiAssistantThreadIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAccountRoute: typeof AuthenticatedAccountRoute
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedSubmitProblemRoute: typeof AuthenticatedSubmitProblemRoute
   AuthenticatedSubmitSolutionRoute: typeof AuthenticatedSubmitSolutionRoute
+  AuthenticatedAssistantThreadIdRoute: typeof AuthenticatedAssistantThreadIdRoute
+  AuthenticatedAssistantIndexRoute: typeof AuthenticatedAssistantIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAccountRoute: AuthenticatedAccountRoute,
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedSubmitProblemRoute: AuthenticatedSubmitProblemRoute,
   AuthenticatedSubmitSolutionRoute: AuthenticatedSubmitSolutionRoute,
+  AuthenticatedAssistantThreadIdRoute: AuthenticatedAssistantThreadIdRoute,
+  AuthenticatedAssistantIndexRoute: AuthenticatedAssistantIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
@@ -315,6 +400,7 @@ const rootRouteChildren: RootRouteChildren = {
   OpportunitiesRoute: OpportunitiesRoute,
   ProblemsProblemIdRoute: ProblemsProblemIdRoute,
   ProblemsIndexRoute: ProblemsIndexRoute,
+  ApiAssistantThreadIdRoute: ApiAssistantThreadIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

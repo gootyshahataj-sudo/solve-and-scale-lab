@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep signed-in assistant conversations at route-derived per-thread URLs; validate ownership on every server operation and ground AI responses only in approved platform records.

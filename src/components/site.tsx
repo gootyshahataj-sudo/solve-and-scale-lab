@@ -7,6 +7,7 @@ import { useAuth } from "@/components/auth-provider";
 const NAV = [
   { to: "/problems", label: "Explore" },
   { to: "/check-idea", label: "Check My Idea" },
+  { to: "/assistant", label: "Ask SolveSphere" },
   { to: "/community", label: "Community" },
   { to: "/opportunities", label: "Opportunities" },
   { to: "/investors", label: "Investors" },
@@ -130,6 +131,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap justify-center gap-6">
           <Link to="/problems" search={{ q: "" }}>Explore</Link>
+          <Link to="/assistant">Ask SolveSphere</Link>
           <Link to="/community">Community</Link>
           <Link to="/investors">Investors</Link>
           <Link to="/submit-problem">Submit a problem</Link>
