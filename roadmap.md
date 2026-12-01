@@ -1,5 +1,8 @@
 # SolveSphere upgrade roadmap
 
+- [ ] Replace inferred profile defaults with user-entered profile setup, editing, privacy controls, and secure persistence.
+- [ ] Audit public-page SEO/AEO metadata, crawlability, structured data, accessibility, mobile behavior, and performance; fix verified issues without changing the existing design.
+- [ ] Recheck the application build after profile and SEO updates, including existing assistant issues.
 - [ ] Replace prototype-only account handling with Lovable Cloud signup, login, Google sign-in, verification, password recovery, logout, and persistent sessions.
 - [ ] Protect dashboard, submissions, and admin access; show and manage the signed-in user's profile.
 - [ ] Review the uploaded brief and address its database-backed ideas, solutions, interactions, discovery, and activity requirements without removing existing features.
