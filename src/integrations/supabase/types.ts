@@ -23,6 +23,7 @@ export type Database = {
           thread_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -64,6 +65,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -96,6 +98,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -119,6 +122,7 @@ export type Database = {
           created_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
@@ -151,6 +155,7 @@ export type Database = {
           owner_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           content_id: string
@@ -189,6 +194,7 @@ export type Database = {
           reporter_id: string
           status: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
@@ -226,6 +232,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content_id: string
           content_type: string
@@ -264,6 +271,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body: string
           category?: string
@@ -304,6 +312,7 @@ export type Database = {
           investor_id: string
           note: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -356,6 +365,7 @@ export type Database = {
           who_experiences: string
           why_insufficient: string
         }
+        ComputedFields: never
         Insert: {
           affected?: string
           anonymous?: boolean
@@ -416,6 +426,7 @@ export type Database = {
           updated_at: string
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string
@@ -456,6 +467,7 @@ export type Database = {
           technology: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           advantages?: string
           category?: string
@@ -511,6 +523,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -527,17 +540,18 @@ export type Database = {
       }
       user_workspaces: {
         Row: {
-          payload: Json
+          payload: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
-          payload?: Json
+          payload?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
-          payload?: Json
+          payload?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
