@@ -43,6 +43,13 @@
       "when": 1794835005130,
       "tag": "0005_secure_roles_and_persistent_actions",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796228171747,
+      "tag": "0006_user_entered_profiles_and_private_avatars",
+      "breakpoints": true
     }
   ]
 }
