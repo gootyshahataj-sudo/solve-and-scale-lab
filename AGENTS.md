@@ -11,3 +11,4 @@
 
 - Keep signed-in assistant conversations at route-derived per-thread URLs; validate ownership on every server operation and ground AI responses only in approved platform records.
 - Declare `staticData.sitemap` on every route; include indexable public pages, exclude auth/private/API routes, and exclude the authenticated subtree so generated sitemaps stay public.
+- Run `bun run check` in CI before merging; it type-checks with the project-local `tsgo` and runs Bun route-regression tests to catch broken route contracts.
