@@ -22,6 +22,7 @@ import { supabase } from '@/integrations/supabase/client'
 const SIGN_IN_ROUTE = '/auth'
 
 export const Route = createFileRoute('/_authenticated')({
+  staticData: { sitemap: 'exclude-subtree' },
   ssr: false,
   beforeLoad: async ({ location }) => {
     const { data, error } = await supabase.auth.getUser()

@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep signed-in assistant conversations at route-derived per-thread URLs; validate ownership on every server operation and ground AI responses only in approved platform records.
+- Declare `staticData.sitemap` on every route; include indexable public pages, exclude auth/private/API routes, and exclude the authenticated subtree so generated sitemaps stay public.

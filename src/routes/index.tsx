@@ -5,6 +5,7 @@ import { ProblemCard } from "@/components/problem-card";
 import { SearchField } from "@/components/site";
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "SolveSphere — Start With a Problem. Build the Right Solution." },
@@ -18,6 +19,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Explore problems, existing solutions, limitations, gaps and startup opportunities in one place.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Home,

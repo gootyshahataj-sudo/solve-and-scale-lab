@@ -4,12 +4,15 @@ import { EmptyState, PageShell, Pill } from "@/components/site";
 import { useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/admin")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Admin — SolveSphere" },
       { name: "description", content: "Review submitted problems and solutions, reports and community members." },
       { property: "og:title", content: "Admin — SolveSphere" },
       { property: "og:description", content: "Moderation view for SolveSphere submissions and reports." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
     ],
   }),

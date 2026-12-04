@@ -5,6 +5,7 @@ import { ProblemCard } from "@/components/problem-card";
 import { EmptyState, PageShell, SearchField } from "@/components/site";
 
 export const Route = createFileRoute("/problems/")({
+  staticData: { sitemap: true },
   validateSearch: (search: Record<string, unknown>) => ({ q: String(search["q"] ?? "") }),
   head: () => ({
     meta: [
@@ -15,6 +16,8 @@ export const Route = createFileRoute("/problems/")({
       },
       { property: "og:title", content: "Explore Problems — SolveSphere" },
       { property: "og:description", content: "Filter thousands of real-world problems and find the unsolved gaps." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: ProblemsPage,

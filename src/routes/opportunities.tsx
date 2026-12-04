@@ -4,6 +4,7 @@ import { INDUSTRIES, PROBLEMS } from "@/lib/data";
 import { EmptyState, PageShell, Pill } from "@/components/site";
 
 export const Route = createFileRoute("/opportunities")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Startup Opportunities — SolveSphere" },
@@ -13,6 +14,8 @@ export const Route = createFileRoute("/opportunities")({
       },
       { property: "og:title", content: "Startup Opportunities — SolveSphere" },
       { property: "og:description", content: "Market gaps, target users, business models and difficulty at a glance." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Opportunities,

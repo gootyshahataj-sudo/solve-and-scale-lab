@@ -7,6 +7,7 @@ import { useVoting } from "@/components/problem-card";
 import { today, uid } from "@/lib/store";
 
 export const Route = createFileRoute("/problems/$problemId")({
+  staticData: { sitemap: true },
   loader: ({ params }) => {
     const problem = getProblem(params.problemId);
     if (!problem) throw notFound();
@@ -14,7 +15,17 @@ export const Route = createFileRoute("/problems/$problemId")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Problem not found — SolveSphere" }, { name: "robots", content: "noindex" }] };
+      return {
+        meta: [
+          { title: "Problem not found — SolveSphere" },
+          { name: "description", content: "This SolveSphere problem could not be found." },
+          { property: "og:title", content: "Problem not found — SolveSphere" },
+          { property: "og:description", content: "This SolveSphere problem could not be found." },
+          { property: "og:type", content: "website" },
+          { name: "twitter:card", content: "summary" },
+          { name: "robots", content: "noindex" },
+        ],
+      };
     }
     const { problem } = loaderData;
     return {
@@ -23,6 +34,8 @@ export const Route = createFileRoute("/problems/$problemId")({
         { name: "description", content: problem.description },
         { property: "og:title", content: problem.title },
         { property: "og:description", content: problem.description },
+        { property: "og:type", content: "article" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

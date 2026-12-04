@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/site";
 
 export const Route = createFileRoute("/_authenticated/assistant/")({
+  staticData: { sitemap: false },
   loader: () => listAssistantConversations(),
   head: () => ({
     meta: [

@@ -25,6 +25,7 @@ type ChatStatus = "ready" | "submitted" | "streaming" | "error";
 type AssistantSource = { ref: string; kind: string; title: string; problemId?: string };
 
 export const Route = createFileRoute("/_authenticated/assistant/$threadId")({
+  staticData: { sitemap: false },
   loader: async ({ params }) => {
     const [conversation, threads] = await Promise.all([
       getAssistantConversation({ data: { threadId: params.threadId } }),
@@ -259,16 +260,17 @@ function AssistantConversation({
               ) : (
                 messages.map((message, index) => {
                   const messageText = textFromMessage(message);
+                  const messageSources = sources[message.id] ?? [];
                   const isCurrentAssistant = index === messages.length - 1 && message.role === "assistant" && !messageText && (status === "submitted" || status === "streaming");
                   return (
                     <Message key={message.id} from={message.role}>
                       <MessageContent className={message.role === "user" ? "bg-primary text-primary-foreground" : "bg-transparent px-0 py-1"}>
                         {isCurrentAssistant ? <Shimmer>Thinking through the platform records…</Shimmer> : <MessageResponse isAnimating={index === messages.length - 1 && status === "streaming"}>{messageText}</MessageResponse>}
                       </MessageContent>
-                      {message.role === "assistant" && sources[message.id] && sources[message.id]?.length > 0 && (
+                      {message.role === "assistant" && messageSources.length > 0 && (
                         <div className="mt-1 border-l-2 border-primary/30 pl-3 text-xs text-muted-foreground">
                           <p className="mb-1 font-semibold text-foreground">Platform sources</p>
-                          {sources[message.id]?.map((source) => (
+                          {messageSources.map((source) => (
                             <p key={source.ref} className="py-0.5">
                               <span className="font-medium text-primary">[{source.ref}]</span> {source.kind}: {source.title}
                             </p>

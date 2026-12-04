@@ -3,6 +3,7 @@ import { formatAffected, PROBLEMS } from "@/lib/data";
 import { PageShell, Pill } from "@/components/site";
 
 export const Route = createFileRoute("/investors")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "For Investors & Builders — SolveSphere" },
@@ -12,6 +13,8 @@ export const Route = createFileRoute("/investors")({
       },
       { property: "og:title", content: "For Investors & Builders — SolveSphere" },
       { property: "og:description", content: "Impact, difficulty and market gap for every tracked problem." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Investors,

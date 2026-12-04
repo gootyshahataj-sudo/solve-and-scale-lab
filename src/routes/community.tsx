@@ -5,6 +5,7 @@ import { PageShell, Pill } from "@/components/site";
 import { useVoting } from "@/components/problem-card";
 
 export const Route = createFileRoute("/community")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Community Ideas — SolveSphere" },
@@ -14,6 +15,8 @@ export const Route = createFileRoute("/community")({
       },
       { property: "og:title", content: "Community Ideas — SolveSphere" },
       { property: "og:description", content: "Discuss, upvote and build on ideas from the SolveSphere community." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Community,

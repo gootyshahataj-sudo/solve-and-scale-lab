@@ -4,6 +4,7 @@ import { PROBLEMS } from "@/lib/data";
 import { PageShell, Pill, SearchField } from "@/components/site";
 
 export const Route = createFileRoute("/check-idea")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Check My Idea — SolveSphere" },
@@ -13,6 +14,8 @@ export const Route = createFileRoute("/check-idea")({
       },
       { property: "og:title", content: "Check My Idea — SolveSphere" },
       { property: "og:description", content: "An initial similarity analysis so you build better, not blindly." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CheckIdea,

@@ -15,6 +15,13 @@ type ContentRecord = {
   score: number;
 };
 
+type AssistantSource = {
+  ref: string;
+  kind: ContentRecord["kind"];
+  title: string;
+  problemId?: string;
+};
+
 function tokenize(text: string) {
   const excluded = new Set(["about", "after", "again", "also", "any", "are", "can", "could", "does", "from", "have", "into", "more", "most", "other", "should", "some", "that", "their", "them", "there", "these", "they", "this", "through", "what", "when", "where", "which", "with", "would", "your"]);
   return [...new Set((text.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? []).filter((word) => !excluded.has(word)))];
@@ -34,6 +41,7 @@ function sendEvent(controller: ReadableStreamDefaultController<Uint8Array>, even
 }
 
 export const Route = createFileRoute("/api/assistant/$threadId")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: async ({ request, params }) => {
@@ -96,7 +104,7 @@ export const Route = createFileRoute("/api/assistant/$threadId")({
 
         const [historyResult, problemsResult, solutionsResult, ideasResult] = await Promise.all([
           userClient.from("assistant_messages").select("role, content").eq("thread_id", thread.id).eq("user_id", userId).order("created_at", { ascending: true }),
-          userClient.from("problems").select("id, title, description, category, industry, location, severity, who_experiences, where_occurs, frequency, affected, current_method, why_insufficient, source").eq("status", "approved").limit(100),
+          userClient.from("problems").select("id, title, description, category, industry, location, severity, who_experiences, frequency, affected, current_method, why_insufficient, source").eq("status", "approved").limit(100),
           userClient.from("solutions").select("id, name, description, how_it_works, target_users, advantages, technology, cost, impact, kind, reference, category, problem_id").eq("status", "approved").limit(100),
           userClient.from("ideas").select("id, title, body, category, problem_id").eq("status", "approved").limit(100),
         ]);
@@ -107,19 +115,32 @@ export const Route = createFileRoute("/api/assistant/$threadId")({
 
         const query = tokenize(parsed.data.message);
         const problemRecords: ContentRecord[] = (problemsResult.data ?? []).map((problem) => {
-          const text = [problem.title, problem.description, problem.category, problem.industry, problem.location, problem.severity, problem.who_experiences, problem.where_occurs, problem.frequency, problem.affected, problem.current_method, problem.why_insufficient, problem.source].filter(Boolean).join(". ");
+          const text = [problem.title, problem.description, problem.category, problem.industry, problem.location, problem.severity, problem.who_experiences, problem.frequency, problem.affected, problem.current_method, problem.why_insufficient, problem.source].filter(Boolean).join(". ");
           return { ref: "", kind: "Problem", title: problem.title, text, problemId: problem.id, score: scoreText(query, text) };
         });
         const solutionRecords: ContentRecord[] = (solutionsResult.data ?? []).map((solution) => {
-          const problemId = solution.problem_id || undefined;
-          const relatedProblem = problemRecords.find((problem) => problem.problemId === problemId);
+          const relatedProblem = problemRecords.find((problem) => problem.problemId === solution.problem_id);
           const text = [solution.name, solution.description, solution.how_it_works, solution.target_users, solution.advantages, solution.technology, solution.cost, solution.impact, solution.kind, solution.reference, solution.category].filter(Boolean).join(". ");
-          return { ref: "", kind: "Solution", title: solution.name, text, problemId: relatedProblem?.problemId, score: scoreText(query, `${text} ${relatedProblem?.text ?? ""}`) };
+          return {
+            ref: "",
+            kind: "Solution",
+            title: solution.name,
+            text,
+            ...(relatedProblem?.problemId ? { problemId: relatedProblem.problemId } : {}),
+            score: scoreText(query, `${text} ${relatedProblem?.text ?? ""}`),
+          };
         });
         const ideaRecords: ContentRecord[] = (ideasResult.data ?? []).map((idea) => {
           const relatedProblem = problemRecords.find((problem) => problem.problemId === idea.problem_id);
           const text = [idea.title, idea.body, idea.category].filter(Boolean).join(". ");
-          return { ref: "", kind: "Idea", title: idea.title, text, problemId: relatedProblem?.problemId, score: scoreText(query, `${text} ${relatedProblem?.text ?? ""}`) };
+          return {
+            ref: "",
+            kind: "Idea",
+            title: idea.title,
+            text,
+            ...(relatedProblem?.problemId ? { problemId: relatedProblem.problemId } : {}),
+            score: scoreText(query, `${text} ${relatedProblem?.text ?? ""}`),
+          };
         });
 
         const isOpportunityQuestion = /startup|opportun|market|business|venture|competi/i.test(parsed.data.message);

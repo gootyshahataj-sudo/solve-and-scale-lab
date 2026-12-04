@@ -4,12 +4,15 @@ import { EmptyState, PageShell, Pill } from "@/components/site";
 import { useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Your Dashboard — SolveSphere" },
       { name: "description", content: "Your saved problems, followed topics, submissions and ideas in one place." },
       { property: "og:title", content: "Your Dashboard — SolveSphere" },
       { property: "og:description", content: "Track what you've saved, submitted and proposed on SolveSphere." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Dashboard,

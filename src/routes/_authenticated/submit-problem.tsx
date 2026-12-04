@@ -5,12 +5,15 @@ import { Field, PageShell, inputClass } from "@/components/site";
 import { today, uid, useAppState } from "@/lib/store";
 
 export const Route = createFileRoute("/_authenticated/submit-problem")({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { title: "Submit a Problem — SolveSphere" },
       { name: "description", content: "Document a real-world problem so builders and investors can act on it." },
       { property: "og:title", content: "Submit a Problem — SolveSphere" },
       { property: "og:description", content: "Share who it affects, how often, and why current fixes fall short." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SubmitProblem,
